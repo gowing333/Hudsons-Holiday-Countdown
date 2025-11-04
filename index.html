@@ -19,24 +19,29 @@
     h1{margin:0;font-weight:800;letter-spacing:.3px;font-size: clamp(1.6rem, 1rem + 2vw, 3rem)}
     .subtitle{opacity:.85;margin-top:6px}
 
-    .grid{display:grid;gap:18px;padding:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:1100px;margin:0 auto 40px}
+    .grid{display:grid;gap:18px;padding:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1100px;margin:0 auto 40px}
 
-    .card{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35);background:linear-gradient(180deg, #1b2350 0%, #0e1538 60%, #0b1020 100%);}
-    .card::after{content:"";position:absolute;inset:0;background:radial-gradient(1000px 500px at -10% -10%, rgba(255,255,255,.08), transparent 60%),
-      radial-gradient(800px 600px at 120% -20%, rgba(255,255,255,.06), transparent 50%);
-      z-index:0}
-    .inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding:20px;min-height:240px}
+    .card{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35);background:linear-gradient(180deg, #1b2350 0%, #0e1538 60%, #0b1020 100%);}    
+    .card::after{content:"";position:absolute;inset:0;background:radial-gradient(1000px 500px at -10% -10%, rgba(255,255,255,.08), transparent 60%),radial-gradient(800px 600px at 120% -20%, rgba(255,255,255,.06), transparent 50%);z-index:0}
+    .inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding:20px;min-height:260px}
     .titleRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .badge{font-size:.8rem;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15)}
     h2{margin:0;font-size:1.4rem}
 
     .time{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
-    .unit{flex:1 1 90px;min-width:90px;text-align:center;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+    .unit{flex:1 1 100px;min-width:100px;text-align:center;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
     .num{font-size:2.1rem;font-weight:800;line-height:1}
-    .label{font-size:.8rem;opacity:.9;margin-top:6px;letter-spacing:.4px}
+    .label{font-size:.8rem;opacity:.9;margin-top:6px;letter-spacing:.4px;text-transform:lowercase}
 
     /* Themed backgrounds */
-    .xmas{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><text x="8" y="34" font-size="28">🎅</text><text x="44" y="92" font-size="28">🎄</text><text x="84" y="60" font-size="28">❄️</text></svg>');background-size:200px;background-repeat:no-repeat;background-position:120% -20%}
+    .xmas{background-color:#ffffff;background-image:linear-gradient(to bottom, rgba(255,255,255,.60), rgba(255,255,255,.60));background-repeat:no-repeat;background-position:center;background-size:cover;}
+.xmas .inner{color:#0b1020}
+.xmas .badge{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12)}
+.xmas .unit{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12)}
+    .xmas .inner{color:#0b1020}
+    .xmas .badge{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12)}
+    .xmas .unit{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12)}
+
     .halloween{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><text x="8" y="34" font-size="28">🎃</text><text x="60" y="100" font-size="28">🕸️</text></svg>');background-size:200px;background-repeat:no-repeat;background-position:-20% 120%}
     .thanksgiving{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><text x="10" y="34" font-size="28">🦃</text><text x="72" y="90" font-size="28">🍂</text></svg>');background-size:220px;background-repeat:no-repeat;background-position:110% 110%}
     .birthday{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><text x="8" y="34" font-size="28">🎂</text><text x="64" y="92" font-size="28">🎉</text></svg>');background-size:220px;background-repeat:no-repeat;background-position:-10% -10%}
@@ -45,6 +50,7 @@
     .snow{pointer-events:none;position:absolute;inset:0;z-index:1;overflow:hidden}
     .flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.95);opacity:.9;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));animation:fall linear infinite}
     @keyframes fall{to{transform:translateY(110%)} }
+    @media (prefers-reduced-motion: reduce){ .flake{animation:none} }
 
     footer{opacity:.75;text-align:center;padding:0 20px 26px}
     a{color:var(--accent2);text-decoration:none}
@@ -55,7 +61,7 @@
   <div class="page">
     <header>
       <h1>Hudson’s Holiday Countdown</h1>
-      <div class="subtitle">Days • Hours • Minutes until our favorite celebrations ✨</div>
+      <div class="subtitle">Days • Hours • Minutes • Seconds until our favorite celebrations ✨</div>
     </header>
 
     <main class="grid" id="grid">
@@ -67,10 +73,11 @@
             <h2>Christmas</h2>
             <span class="badge">Dec 25</span>
           </div>
-          <div class="time" role="group" aria-label="time until Christmas">
+          <div class="time" role="group" aria-label="time until Christmas" aria-live="polite">
             <div class="unit"><div class="num" data-days>0</div><div class="label">days</div></div>
             <div class="unit"><div class="num" data-hours>0</div><div class="label">hours</div></div>
             <div class="unit"><div class="num" data-mins>0</div><div class="label">minutes</div></div>
+            <div class="unit"><div class="num" data-secs>00</div><div class="label">seconds</div></div>
           </div>
         </div>
       </section>
@@ -82,10 +89,11 @@
             <h2>Thanksgiving</h2>
             <span class="badge">4th Thu in Nov</span>
           </div>
-          <div class="time" role="group" aria-label="time until Thanksgiving">
+          <div class="time" role="group" aria-label="time until Thanksgiving" aria-live="polite">
             <div class="unit"><div class="num" data-days>0</div><div class="label">days</div></div>
             <div class="unit"><div class="num" data-hours>0</div><div class="label">hours</div></div>
             <div class="unit"><div class="num" data-mins>0</div><div class="label">minutes</div></div>
+            <div class="unit"><div class="num" data-secs>00</div><div class="label">seconds</div></div>
           </div>
         </div>
       </section>
@@ -97,10 +105,11 @@
             <h2>Halloween</h2>
             <span class="badge">Oct 31</span>
           </div>
-          <div class="time" role="group" aria-label="time until Halloween">
+          <div class="time" role="group" aria-label="time until Halloween" aria-live="polite">
             <div class="unit"><div class="num" data-days>0</div><div class="label">days</div></div>
             <div class="unit"><div class="num" data-hours>0</div><div class="label">hours</div></div>
             <div class="unit"><div class="num" data-mins>0</div><div class="label">minutes</div></div>
+            <div class="unit"><div class="num" data-secs>00</div><div class="label">seconds</div></div>
           </div>
         </div>
       </section>
@@ -112,10 +121,11 @@
             <h2>Hudson’s Birthday</h2>
             <span class="badge">Apr 2</span>
           </div>
-          <div class="time" role="group" aria-label="time until Hudson's birthday">
+          <div class="time" role="group" aria-label="time until Hudson's birthday" aria-live="polite">
             <div class="unit"><div class="num" data-days>0</div><div class="label">days</div></div>
             <div class="unit"><div class="num" data-hours>0</div><div class="label">hours</div></div>
             <div class="unit"><div class="num" data-mins>0</div><div class="label">minutes</div></div>
+            <div class="unit"><div class="num" data-secs>00</div><div class="label">seconds</div></div>
           </div>
         </div>
       </section>
@@ -127,74 +137,137 @@
   </div>
 
   <script>
-    // ——— Helpers to compute the next occurrence ———
-    function nextFixed(month, day){
-      const now = new Date();
-      let y = now.getFullYear();
-      let d = new Date(y, month-1, day, 0, 0, 0);
-      if(d < now) d = new Date(y+1, month-1, day, 0, 0, 0);
-      return d;
-    }
-    // nth weekday of a month (weekday: 0=Sun..6=Sat). Example: 4th Thursday (weekday=4) in November (month=11)
-    function nthWeekdayOfMonth(year, month, nth, weekday){
-      const first = new Date(year, month-1, 1);
-      const firstWeekday = first.getDay();
-      const offset = (7 + weekday - firstWeekday) % 7; // days from the 1st to first desired weekday
-      const day = 1 + offset + (nth-1)*7;
-      return new Date(year, month-1, day, 0, 0, 0);
-    }
-    function nextNthWeekday(month, nth, weekday){
-      const now = new Date();
-      let y = now.getFullYear();
-      let d = nthWeekdayOfMonth(y, month, nth, weekday);
-      if(d < now) d = nthWeekdayOfMonth(y+1, month, nth, weekday);
-      return d;
-    }
-
-    // ——— Countdown updater ———
-    function startCountdown(card, targetDate){
-      function update(){
+    // Run only after the DOM is fully loaded to avoid null element errors
+    document.addEventListener('DOMContentLoaded', () => {
+      // ——— Helpers to compute the next occurrence ———
+      function nextFixed(month, day){
         const now = new Date();
-        const diffMs = targetDate - now;
-        const diff = Math.max(0, diffMs);
-        const totalMins = Math.floor(diff / 60000);
-        const days = Math.floor(totalMins / (60*24));
-        const hours = Math.floor((totalMins % (60*24)) / 60);
-        const mins = totalMins % 60;
-        card.querySelector('[data-days]').textContent = days;
-        card.querySelector('[data-hours]').textContent = hours;
-        card.querySelector('[data-mins]').textContent = mins;
+        let y = now.getFullYear();
+        let d = new Date(y, month-1, day, 0, 0, 0);
+        if(d < now) d = new Date(y+1, month-1, day, 0, 0, 0);
+        return d;
       }
-      update();
-      return setInterval(update, 30_000); // refresh every 30s
-    }
+      // nth weekday of a month (weekday: 0=Sun..6=Sat). Example: 4th Thursday (weekday=4) in November (month=11)
+      function nthWeekdayOfMonth(year, month, nth, weekday){
+        const first = new Date(year, month-1, 1);
+        const firstWeekday = first.getDay();
+        const offset = (7 + weekday - firstWeekday) % 7; // days from the 1st to first desired weekday
+        const day = 1 + offset + (nth-1)*7;
+        return new Date(year, month-1, day, 0, 0, 0);
+      }
+      function nextNthWeekday(month, nth, weekday){
+        const now = new Date();
+        let y = now.getFullYear();
+        let d = nthWeekdayOfMonth(y, month, nth, weekday);
+        if(d < now) d = nthWeekdayOfMonth(y+1, month, nth, weekday);
+        return d;
+      }
 
-    // Build snowflakes on Christmas card
-    function makeSnow(container){
-      for(let i=0;i<60;i++){
-        const f = document.createElement('div');
-        f.className='flake';
-        f.style.left = Math.random()*100 + '%';
-        const dur = 6 + Math.random()*6;
-        f.style.animationDuration = dur + 's';
-        f.style.opacity = 0.5 + Math.random()*0.5;
-        f.style.width = f.style.height = (3 + Math.random()*5) + 'px';
-        container.appendChild(f);
+      // Ensure a unit exists; if not, create it (prevents null textContent errors)
+      function ensureUnit(card, selector, label){
+        let el = card.querySelector(selector);
+        if(!el){
+          const time = card.querySelector('.time') || card.appendChild(Object.assign(document.createElement('div'), {className:'time'}));
+          const unit = document.createElement('div');
+          unit.className = 'unit';
+          const num = document.createElement('div');
+          num.className = 'num';
+          // map selector to dataset attr
+          const attr = selector.replace('[','').replace(']','');
+          num.setAttribute(attr, '');
+          num.textContent = '0';
+          const lab = document.createElement('div');
+          lab.className = 'label';
+          lab.textContent = label;
+          unit.appendChild(num); unit.appendChild(lab);
+          time.appendChild(unit);
+          el = num; // return the number element
+        }
+        return el;
       }
-    }
 
-    // Initialize all cards
-    document.querySelectorAll('.card').forEach(card =>{
-      const type = card.dataset.type;
-      let target;
-      if(type === 'fixed'){
-        target = nextFixed(parseInt(card.dataset.month,10), parseInt(card.dataset.day,10));
-      } else if(type === 'nth-weekday'){
-        target = nextNthWeekday(parseInt(card.dataset.month,10), parseInt(card.dataset.nth,10), parseInt(card.dataset.weekday,10));
+      // ——— Countdown updater ———
+      function startCountdown(card, targetDate){
+        // Ensure required fields exist
+        const daysEl  = ensureUnit(card, '[data-days]', 'days');
+        const hoursEl = ensureUnit(card, '[data-hours]', 'hours');
+        const minsEl  = ensureUnit(card, '[data-mins]', 'minutes');
+        const secsEl  = ensureUnit(card, '[data-secs]', 'seconds');
+
+        function update(){
+          const now = new Date();
+          const diffMs = Math.max(0, targetDate - now);
+          const totalSecs = Math.floor(diffMs / 1000);
+          const days = Math.floor(totalSecs / 86400);
+          const hours = Math.floor((totalSecs % 86400) / 3600);
+          const mins = Math.floor((totalSecs % 3600) / 60);
+          const secs = totalSecs % 60;
+          daysEl.textContent = String(days);
+          hoursEl.textContent = String(hours).padStart(2,'0');
+          minsEl.textContent = String(mins).padStart(2,'0');
+          secsEl.textContent = String(secs).padStart(2,'0');
+        }
+        update();
+        return setInterval(update, 1000); // refresh every second
       }
-      startCountdown(card, target);
-      const snowLayer = card.querySelector('.snow');
-      if(snowLayer) makeSnow(snowLayer);
+
+      // Build snowflakes on Christmas card
+      function makeSnow(container){
+        for(let i=0;i<60;i++){
+          const f = document.createElement('div');
+          f.className='flake';
+          f.style.left = Math.random()*100 + '%';
+          const dur = 6 + Math.random()*6;
+          f.style.animationDuration = dur + 's';
+          f.style.opacity = 0.5 + Math.random()*0.5;
+          f.style.width = f.style.height = (3 + Math.random()*5) + 'px';
+          container.appendChild(f);
+        }
+      }
+
+      // Initialize all cards
+      document.querySelectorAll('.card').forEach(card =>{
+        const type = card.dataset.type;
+        let target;
+        if(type === 'fixed'){
+          target = nextFixed(parseInt(card.dataset.month,10), parseInt(card.dataset.day,10));
+        } else if(type === 'nth-weekday'){
+          target = nextNthWeekday(parseInt(card.dataset.month,10), parseInt(card.dataset.nth,10), parseInt(card.dataset.weekday,10));
+        }
+        startCountdown(card, target);
+        const snowLayer = card.querySelector('.snow');
+        if(snowLayer) makeSnow(snowLayer);
+      });
+
+      // Try to load the Christmas background image gracefully
+      (function loadXmasBG(){
+        const el = document.querySelector('.card.xmas');
+        if(!el) return;
+        const candidates = [
+          'xmas-sled.png','xmas-sled.jpg','xmas-sled.PNG','xmas-sled.JPG','/xmas-sled.png','/xmas-sled.jpg'
+        ];
+        function setBG(url){
+          el.style.backgroundImage = `linear-gradient(to bottom, rgba(255,255,255,.60), rgba(255,255,255,.60)), url('${url}')`;
+          el.style.backgroundPosition = 'center';
+          el.style.backgroundSize = 'cover';
+          el.style.backgroundRepeat = 'no-repeat';
+        }
+        (function tryNext(i){
+          if(i>=candidates.length) return; // keep white if none load
+          const img = new Image();
+          img.onload = ()=> setBG(candidates[i]);
+          img.onerror = ()=> tryNext(i+1);
+          img.src = candidates[i];
+        })(0);
+      })();
+
+      // —— Self-tests (log to console) ——
+      console.group('Countdown Self-Test');
+      document.querySelectorAll('.card').forEach((card, i) => {
+        const ok = card.querySelector('[data-days]') && card.querySelector('[data-hours]') && card.querySelector('[data-mins]') && card.querySelector('[data-secs]');
+        console[ok ? 'log' : 'error'](`Card #${i+1} elements present: ${!!ok}`);
+      });
+      console.groupEnd();
     });
   </script>
 </body>
